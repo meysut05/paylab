@@ -1,0 +1,20 @@
+{
+  "name": "paylab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PayLab — kendi kendine Fintech yazılım test uzmanlığı kursu ve ödeme sandbox'ı",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning sandbox/src/server.ts",
+    "release": "node --disable-warning=ExperimentalWarning sandbox/scripts/release.ts",
+    "gunsonu": "node --disable-warning=ExperimentalWarning sandbox/scripts/settle.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0"
+  }
+}

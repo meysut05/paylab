@@ -1,0 +1,875 @@
+{
+  "info": {
+    "name": "PayLab Sandbox",
+    "description": "PayLab Ödeme API — docs/API.md ile birlikte kullan. Ortam olarak \"PayLab Local\" seç.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "paymentId",
+      "value": ""
+    },
+    {
+      "key": "orderId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "00 - Sağlık",
+      "item": [
+        {
+          "name": "Health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "",
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "health"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "01 - Satış",
+      "item": [
+        {
+          "name": "Satış (tek çekim)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('orderId', 'ORD-' + Date.now());"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201 || pm.response.code === 200) {",
+                  "  const b = pm.response.json();",
+                  "  const p = b.payment || b;",
+                  "  if (p && p.id && p.id.startsWith('pay_')) {",
+                  "    pm.collectionVariables.set('paymentId', p.id);",
+                  "    console.log('paymentId =', p.id, '| status =', p.status);",
+                  "  }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Api-Key",
+                "value": "{{apiKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"orderId\": \"{{orderId}}\",\n  \"amount\": 15000,\n  \"currency\": \"TRY\",\n  \"installment\": 1,\n  \"capture\": true,\n  \"threeDS\": false,\n  \"card\": {\n    \"number\": \"4155650100416111\",\n    \"expMonth\": 12,\n    \"expYear\": 2030,\n    \"cvv\": \"123\",\n    \"holder\": \"Ali Veli\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/payments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "payments"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Satış (6 taksit)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('orderId', 'ORD-' + Date.now());"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201 || pm.response.code === 200) {",
+                  "  const b = pm.response.json();",
+                  "  const p = b.payment || b;",
+                  "  if (p && p.id && p.id.startsWith('pay_')) {",
+                  "    pm.collectionVariables.set('paymentId', p.id);",
+                  "    console.log('paymentId =', p.id, '| status =', p.status);",
+                  "  }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Api-Key",
+                "value": "{{apiKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"orderId\": \"{{orderId}}\",\n  \"amount\": 120000,\n  \"currency\": \"TRY\",\n  \"installment\": 6,\n  \"capture\": true,\n  \"threeDS\": false,\n  \"card\": {\n    \"number\": \"5400610000000019\",\n    \"expMonth\": 12,\n    \"expYear\": 2030,\n    \"cvv\": \"123\",\n    \"holder\": \"Ali Veli\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/payments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "payments"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Satış (reddedilen kart - 51)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('orderId', 'ORD-' + Date.now());"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201 || pm.response.code === 200) {",
+                  "  const b = pm.response.json();",
+                  "  const p = b.payment || b;",
+                  "  if (p && p.id && p.id.startsWith('pay_')) {",
+                  "    pm.collectionVariables.set('paymentId', p.id);",
+                  "    console.log('paymentId =', p.id, '| status =', p.status);",
+                  "  }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Api-Key",
+                "value": "{{apiKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"orderId\": \"{{orderId}}\",\n  \"amount\": 15000,\n  \"currency\": \"TRY\",\n  \"installment\": 1,\n  \"capture\": true,\n  \"threeDS\": false,\n  \"card\": {\n    \"number\": \"4155650000000056\",\n    \"expMonth\": 12,\n    \"expYear\": 2030,\n    \"cvv\": \"123\",\n    \"holder\": \"Ali Veli\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/payments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "payments"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Ödeme sorgula",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Api-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "description": "",
+            "url": {
+              "raw": "{{baseUrl}}/v1/payments/{{paymentId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "payments",
+                "{{paymentId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "İşlem kayıtları (transactions)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Api-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "description": "",
+            "url": {
+              "raw": "{{baseUrl}}/v1/payments/{{paymentId}}/transactions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "payments",
+                "{{paymentId}}",
+                "transactions"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Ödemeleri listele",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Api-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "description": "",
+            "url": {
+              "raw": "{{baseUrl}}/v1/payments?limit=20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "payments"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "20"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 - Provizyon ve Kapama",
+      "item": [
+        {
+          "name": "Provizyon (capture=false)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('orderId', 'ORD-' + Date.now());"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201 || pm.response.code === 200) {",
+                  "  const b = pm.response.json();",
+                  "  const p = b.payment || b;",
+                  "  if (p && p.id && p.id.startsWith('pay_')) {",
+                  "    pm.collectionVariables.set('paymentId', p.id);",
+                  "    console.log('paymentId =', p.id, '| status =', p.status);",
+                  "  }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Api-Key",
+                "value": "{{apiKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"orderId\": \"{{orderId}}\",\n  \"amount\": 30000,\n  \"currency\": \"TRY\",\n  \"installment\": 1,\n  \"capture\": false,\n  \"threeDS\": false,\n  \"card\": {\n    \"number\": \"4155650100416111\",\n    \"expMonth\": 12,\n    \"expYear\": 2030,\n    \"cvv\": \"123\",\n    \"holder\": \"Ali Veli\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/payments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "payments"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Kapama (tam tutar)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201 || pm.response.code === 200) {",
+                  "  const b = pm.response.json();",
+                  "  const p = b.payment || b;",
+                  "  if (p && p.id && p.id.startsWith('pay_')) {",
+                  "    pm.collectionVariables.set('paymentId', p.id);",
+                  "    console.log('paymentId =', p.id, '| status =', p.status);",
+                  "  }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Api-Key",
+                "value": "{{apiKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/payments/{{paymentId}}/capture",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "payments",
+                "{{paymentId}}",
+                "capture"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Kapama (kısmi)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201 || pm.response.code === 200) {",
+                  "  const b = pm.response.json();",
+                  "  const p = b.payment || b;",
+                  "  if (p && p.id && p.id.startsWith('pay_')) {",
+                  "    pm.collectionVariables.set('paymentId', p.id);",
+                  "    console.log('paymentId =', p.id, '| status =', p.status);",
+                  "  }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Api-Key",
+                "value": "{{apiKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": 25000\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/payments/{{paymentId}}/capture",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "payments",
+                "{{paymentId}}",
+                "capture"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 - İptal",
+      "item": [
+        {
+          "name": "İptal (void)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201 || pm.response.code === 200) {",
+                  "  const b = pm.response.json();",
+                  "  const p = b.payment || b;",
+                  "  if (p && p.id && p.id.startsWith('pay_')) {",
+                  "    pm.collectionVariables.set('paymentId', p.id);",
+                  "    console.log('paymentId =', p.id, '| status =', p.status);",
+                  "  }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Api-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "description": "",
+            "url": {
+              "raw": "{{baseUrl}}/v1/payments/{{paymentId}}/void",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "payments",
+                "{{paymentId}}",
+                "void"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 - Gün Sonu ve İade",
+      "item": [
+        {
+          "name": "Gün sonu (settlement)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Admin-Key",
+                "value": "{{adminKey}}"
+              }
+            ],
+            "description": "",
+            "url": {
+              "raw": "{{baseUrl}}/admin/settlement",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "admin",
+                "settlement"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Gün sonu geçmişi",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Admin-Key",
+                "value": "{{adminKey}}"
+              }
+            ],
+            "description": "",
+            "url": {
+              "raw": "{{baseUrl}}/admin/settlement/batches",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "admin",
+                "settlement",
+                "batches"
+              ]
+            }
+          }
+        },
+        {
+          "name": "İade (kısmi)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201 || pm.response.code === 200) {",
+                  "  const b = pm.response.json();",
+                  "  const p = b.payment || b;",
+                  "  if (p && p.id && p.id.startsWith('pay_')) {",
+                  "    pm.collectionVariables.set('paymentId', p.id);",
+                  "    console.log('paymentId =', p.id, '| status =', p.status);",
+                  "  }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Api-Key",
+                "value": "{{apiKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": 5000\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/payments/{{paymentId}}/refunds",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "payments",
+                "{{paymentId}}",
+                "refunds"
+              ]
+            }
+          }
+        },
+        {
+          "name": "İade (kalan tutar)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201 || pm.response.code === 200) {",
+                  "  const b = pm.response.json();",
+                  "  const p = b.payment || b;",
+                  "  if (p && p.id && p.id.startsWith('pay_')) {",
+                  "    pm.collectionVariables.set('paymentId', p.id);",
+                  "    console.log('paymentId =', p.id, '| status =', p.status);",
+                  "  }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Api-Key",
+                "value": "{{apiKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/payments/{{paymentId}}/refunds",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "payments",
+                "{{paymentId}}",
+                "refunds"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 - 3D Secure",
+      "item": [
+        {
+          "name": "3DS ödeme başlat",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('orderId', 'ORD-' + Date.now());"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201 || pm.response.code === 200) {",
+                  "  const b = pm.response.json();",
+                  "  const p = b.payment || b;",
+                  "  if (p && p.id && p.id.startsWith('pay_')) {",
+                  "    pm.collectionVariables.set('paymentId', p.id);",
+                  "    console.log('paymentId =', p.id, '| status =', p.status);",
+                  "  }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Api-Key",
+                "value": "{{apiKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Yanıttaki threeDS.acsUrl adresini tarayıcıda aç ve 123456 gir. Ya da aşağıdaki ACS isteğini kullan.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"orderId\": \"{{orderId}}\",\n  \"amount\": 15000,\n  \"currency\": \"TRY\",\n  \"installment\": 1,\n  \"capture\": true,\n  \"threeDS\": true,\n  \"card\": {\n    \"number\": \"5400610000000019\",\n    \"expMonth\": 12,\n    \"expYear\": 2030,\n    \"cvv\": \"123\",\n    \"holder\": \"Ali Veli\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/payments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "payments"
+              ]
+            }
+          }
+        },
+        {
+          "name": "ACS - şifre gönder (API)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201 || pm.response.code === 200) {",
+                  "  const b = pm.response.json();",
+                  "  const p = b.payment || b;",
+                  "  if (p && p.id && p.id.startsWith('pay_')) {",
+                  "    pm.collectionVariables.set('paymentId', p.id);",
+                  "    console.log('paymentId =', p.id, '| status =', p.status);",
+                  "  }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"otp\": \"123456\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/3ds/acs/{{paymentId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "3ds",
+                "acs",
+                "{{paymentId}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 - Yönetim",
+      "item": [
+        {
+          "name": "Verileri sıfırla",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Admin-Key",
+                "value": "{{adminKey}}"
+              }
+            ],
+            "description": "",
+            "url": {
+              "raw": "{{baseUrl}}/admin/reset",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "admin",
+                "reset"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Release bilgisi",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Admin-Key",
+                "value": "{{adminKey}}"
+              }
+            ],
+            "description": "",
+            "url": {
+              "raw": "{{baseUrl}}/admin/release",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "admin",
+                "release"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
