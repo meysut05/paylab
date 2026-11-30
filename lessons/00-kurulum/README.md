@@ -41,6 +41,8 @@ npm start
 
 Tarayıcıda <http://localhost:4000/health> aç. `"status": "UP"` görüyorsan sandbox ayakta.
 
+> **Dikkat:** Sandbox çalıştığı sürece terminalde komut satırı (`PS C:\...>`) **geri gelmez**. Komut satırı geri geldiyse sandbox durmuş demektir. Bu terminalde **Ctrl+C'ye basma**, sandbox'ı durdurur. Terminalden metin kopyalamak için metni seçip sağ tıkla ya da Cursor'da `Ctrl+Shift+C` kullan.
+
 > **Not:** `npm start` çalışan terminali kapatma. Diğer komutlar (`npm run release`, `npm run gunsonu`) için **ikinci bir terminal** aç. Release değiştirdiğinde sandbox'ı yeniden başlatmana gerek yok.
 
 ## 3. Postman'i bağla
