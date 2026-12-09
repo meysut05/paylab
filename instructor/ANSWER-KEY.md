@@ -1,6 +1,7 @@
 # ⚠️ EĞİTMEN NOTLARI — CEVAP ANAHTARI
 
-> Kursiyer: Bu dosyayı ders teslim edilip değerlendirilmeden **açma**.
+> 🛑 **SPOILER — Açık kitap.** Bu dosya her dersin gizli bug'larını ve doğru cevaplarını içerir.
+> Ödevini **bitirmeden** okuma; bug'ı kodda ya da burada okumak, kursun asıl kazanımını (bulma becerisini) elinden alır.
 
 ## Release 1 (Ders 1)
 

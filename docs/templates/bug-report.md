@@ -7,7 +7,7 @@
 | **Severity** | Critical / Major / Minor / Trivial |
 | **Priority** | P1 / P2 / P3 / P4 |
 | **Bulunduğu test** | Ör. Durum matrisi, hücre VOIDED × void |
-| **Bulan** | Abdullah |
+| **Bulan** | <adın> |
 | **Tarih** | YYYY-MM-DD |
 
 ## Özet

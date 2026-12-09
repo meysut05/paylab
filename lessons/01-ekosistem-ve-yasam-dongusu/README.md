@@ -52,7 +52,7 @@ Kart ödemesinde iki ayrı akış vardır. Fintech testlerinin yarısı bu ikisi
 | ISO 8583 karşılığı | `0100/0110` (provizyon), `0200/0210` (finansal) | Takas dosyaları |
 | PayLab'da | `POST /v1/payments` | `npm run gunsonu` → `data/settlement/*.csv` |
 
-Paycell'de gördüğün "gün sonu", "batch" ve "valör" kavramları tam olarak ikinci akışa aittir.
+Ödeme sektöründe sık duyulan "gün sonu", "batch" ve "valör" kavramları tam olarak ikinci akışa aittir.
 
 ## 3. İşlem tipleri
 

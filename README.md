@@ -2,7 +2,34 @@
 
 Kendi kendine, uygulamalı bir fintech QA kursu. Ödeme sistemlerini **gerçek gibi çalışan bir sandbox** üzerinde test ederek öğreniyorsun.
 
-PayLab, hayali bir ödeme kuruluşunun sanal POS API'si. Her ders, ürünün **yeni bir release'i**. Her release'te yeni özellikler ve sana söylenmeyen **gizli bug'lar** var. Görevin, bir QA uzmanı gibi bu bug'ları bulmak, raporlamak ve testlerini otomatize etmek.
+PayLab, hayali bir ödeme kuruluşunun sanal POS API'si: satış, provizyon/kapama, 3D Secure, taksit, iptal, iade, gün sonu ve mutabakat dosyası. Her ders ürünün **yeni bir release'i**. Her release'te yeni özellikler ve sana söylenmeyen **gizli bug'lar** var. Görevin, bir QA uzmanı gibi bu bug'ları bulmak, raporlamak ve testlerini otomatize etmek.
+
+> ⚠️ **Açık kitap uyarısı:** Bu repo herkese açık olduğu için cevap anahtarı da burada (`instructor/` klasörü ve `sandbox/src/` kaynak kodu).
+> Bir dersin ödevlerini bitirmeden bu klasörleri **açma**. Bug'ı kodda okuyarak değil, sistemi test ederek bulmak bu kursun asıl amacı.
+
+## Gereksinimler
+
+| Araç | Not |
+|---|---|
+| **Node.js 22.18+** | Node 24 LTS önerilir. Sandbox, Node'un yerleşik TypeScript ve SQLite desteğiyle çalışır; başka bağımlılık yok. |
+| **Git** | |
+| **Postman** (veya Postman koleksiyonu açabilen bir araç, ör. Bruno) | API testleri için |
+
+Windows, macOS ve Linux'ta çalışır.
+
+## Kurulum
+
+```bash
+git clone https://github.com/meysut05/paylab.git
+cd paylab
+npm install              # sadece editör için tip tanımları
+npm run release -- 0     # sandbox'ı Ders 0 sürümüne al
+npm start                # http://localhost:4000
+```
+
+<http://localhost:4000/health> adresinde `"status": "UP"` görüyorsan hazırsın. Devamı: [Ders 0 — Ortam kurulumu](lessons/00-kurulum/README.md)
+
+> Kendi çalışmalarını saklamak istiyorsan önce repoyu **fork**'la ve kendi fork'unu klonla.
 
 ## Müfredat
 
@@ -23,15 +50,15 @@ PayLab, hayali bir ödeme kuruluşunun sanal POS API'si. Her ders, ürünün **y
 | 12 | CI/CD, regression suite ve performans testi | ⏳ |
 | 13 | Final atölyesi: bug avı ve test raporu | ⏳ |
 
-## Hızlı başlangıç
+## Bir ders nasıl tamamlanır?
 
-```powershell
-npm install
-npm run release -- 0     # sandbox'ı Ders 0 sürümüne al
-npm start                # http://localhost:4000
-```
-
-Ayrıntılar: [Ders 0 — Ortam kurulumu](lessons/00-kurulum/README.md)
+1. `npm run release -- <ders no>` ile sandbox'ı o dersin sürümüne geçir.
+2. Dersin `README.md` dosyasını oku, lab adımlarını uygula.
+3. Ödevleri `submissions/ders-XX/` klasörüne yaz.
+4. Quiz'i çöz.
+5. Değerlendirme için iki yol var:
+   - **Claude ile:** Repoyu [Claude Code](https://claude.com/claude-code) ile aç ve "**Ders X teslim**" yaz. Repodaki `CLAUDE.md` sayesinde Claude eğitmen gibi davranır: teslimden önce bug'ları söylemez, teslimden sonra ödevini değerlendirir.
+   - **Kendin:** Ödevi bitirdikten sonra `instructor/ANSWER-KEY.md` dosyasıyla karşılaştır.
 
 ## Klasörler
 
@@ -40,23 +67,19 @@ Ayrıntılar: [Ders 0 — Ortam kurulumu](lessons/00-kurulum/README.md)
 | `lessons/` | Dersler: konu anlatımı, lab, ödev, quiz |
 | `docs/` | API sözleşmesi, test kartları, şablonlar — **test ettiğin sistemin resmi dokümanı** |
 | `postman/` | Postman koleksiyonu ve ortam dosyası |
-| `submissions/` | **Senin çalışmaların** (test case'ler, bug raporları, ödevler) |
-| `sandbox/` | PayLab ödeme sistemi (test edilen ürün) |
-| `instructor/` | Eğitmen notları ve cevap anahtarı |
+| `submissions/` | Ödev şablonları; senin çalışmaların buraya |
+| `sandbox/` | PayLab ödeme sistemi (test edilen ürün) — 🔒 kaynak kodu açık kitap |
+| `instructor/` | Eğitmen notları ve cevap anahtarı — 🔒 açık kitap |
 | `data/` | Çalışma zamanı verisi: veritabanı, loglar, gün sonu dosyaları (git'e girmez) |
 
 ## Kara kutu kuralı ⚫
 
 Gerçek hayatta QA, test ettiği sistemin kaynak koduna çoğu zaman bakmaz. Burada da:
 
-- `sandbox/src/` ve `instructor/` klasörlerini **açma**.
-- Cursor'daki yapay zekâya bu klasörlerle ilgili soru sorma (`.cursorignore` ile AI'dan gizlendi).
-- Bug'ları sadece **API'yi, dokümanı, logları ve veritabanını** kullanarak bul.
+- `sandbox/src/` ve `instructor/` klasörlerini ödevi bitirmeden açma.
+- Cursor kullanıyorsan bu klasörler `.cursorignore` ile yapay zekâdan gizli; AI asistanına bug'ları sorma.
+- Bug'ları sadece **API'yi, dokümanı, logları, veritabanını ve gün sonu dosyalarını** kullanarak bul.
 
-## Bir ders nasıl tamamlanır?
+## Lisans
 
-1. `npm run release -- <ders no>` ile sandbox'ı o dersin sürümüne geçir.
-2. Dersin `README.md` dosyasını oku, lab adımlarını uygula.
-3. Ödevleri `submissions/ders-XX/` klasörüne yaz.
-4. Quiz'i çöz.
-5. Commit + push et, sonra Claude'a "**Ders X teslim**" de. Eğitmen değerlendirmesi ve cevap anahtarı gelir.
+[MIT](LICENSE) — dilediğin gibi kullan, değiştir, paylaş.
