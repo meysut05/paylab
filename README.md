@@ -31,6 +31,16 @@ npm start                # http://localhost:4000
 
 > Kendi çalışmalarını saklamak istiyorsan önce repoyu **fork**'la ve kendi fork'unu klonla.
 
+### Port değiştirmek
+
+`localhost` herkes için kendi bilgisayarıdır, değiştirmen gerekmez. Sandbox varsayılan olarak **4000** portunu kullanır. Bu port bilgisayarında başka bir programdaysa:
+
+1. Proje klasöründeki `.env.example` dosyasını `.env` adıyla kopyala ve `PORT=4000` değerini değiştir (ör. `PORT=4100`).
+2. Postman'de **PayLab Local** ortamındaki `baseUrl` değerini aynı porta güncelle: `http://localhost:4100`.
+3. Sandbox'ı yeniden başlat. `npm start`, `npm run release` ve `npm run gunsonu` bu ayarı otomatik okur.
+
+Dokümanlarda `localhost:4000` geçen her yerde kendi portunu kullan.
+
 ## Müfredat
 
 | # | Ders | Durum |

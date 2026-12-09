@@ -3,7 +3,7 @@
 > Bu doküman, test ettiğin sistemin **resmi sözleşmesidir**. Bir davranış bu dokümana uymuyorsa, o bir **bug**'dır.
 > Doküman ile sistem çeliştiğinde doğru kabul edilen taraf dokümandır.
 
-- **Base URL:** `http://localhost:4000`
+- **Base URL:** `http://localhost:4000` (port `.env` dosyasındaki `PORT` ile değiştirilebilir; bkz. README)
 - **Format:** JSON (`Content-Type: application/json`)
 - **Tutarlar:** Her zaman **kuruş cinsinden tam sayı** (minor unit). `15000` = 150,00 TL
 - **Zaman damgaları:** ISO 8601, UTC (`2026-11-30T07:15:52.210Z`)

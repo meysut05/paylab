@@ -336,7 +336,8 @@ const server = http.createServer(async (req, res) => {
 server.on('error', (err: NodeJS.ErrnoException) => {
   if (err.code === 'EADDRINUSE') {
     console.error(`\n  Port ${PORT} zaten kullanımda. Sandbox başka bir terminalde açık olabilir.`);
-    console.error('  O terminali kapat ya da orada Ctrl+C ile durdur, sonra tekrar dene.\n');
+    console.error('  O terminali kapat ya da orada Ctrl+C ile durdur, sonra tekrar dene.');
+    console.error('  Port başka bir programdaysa .env dosyasıyla farklı bir port seç (bkz. README → Port değiştirmek).\n');
   } else {
     console.error('\n  Sunucu başlatılamadı:', err.message, '\n');
   }

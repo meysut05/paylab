@@ -9,11 +9,11 @@
   },
   "scripts": {
     "prestart": "node sandbox/scripts/check-node.mjs",
-    "start": "node --disable-warning=ExperimentalWarning sandbox/src/server.ts",
+    "start": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning sandbox/src/server.ts",
     "prerelease": "node sandbox/scripts/check-node.mjs",
-    "release": "node --disable-warning=ExperimentalWarning sandbox/scripts/release.ts",
+    "release": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning sandbox/scripts/release.ts",
     "pregunsonu": "node sandbox/scripts/check-node.mjs",
-    "gunsonu": "node --disable-warning=ExperimentalWarning sandbox/scripts/settle.ts",
+    "gunsonu": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning sandbox/scripts/settle.ts",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {

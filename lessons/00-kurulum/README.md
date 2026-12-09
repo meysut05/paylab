@@ -41,6 +41,8 @@ npm start
 
 Tarayıcıda <http://localhost:4000/health> aç. `"status": "UP"` görüyorsan sandbox ayakta.
 
+> **"Port 4000 zaten kullanımda" hatası alırsan:** Bilgisayarında 4000 portunu başka bir program kullanıyor. `.env.example` dosyasını `.env` adıyla kopyala, içindeki `PORT` değerini değiştir (ör. `4100`) ve bu dersteki tüm `4000`'leri kendi portunla değiştir. Ayrıntı: [README → Port değiştirmek](../../README.md#port-değiştirmek)
+
 > **Dikkat:** Sandbox çalıştığı sürece terminalde komut satırı (`PS C:\...>`) **geri gelmez**. Komut satırı geri geldiyse sandbox durmuş demektir. Bu terminalde **Ctrl+C'ye basma**, sandbox'ı durdurur. Terminalden metin kopyalamak için metni seçip sağ tıkla ya da Cursor'da `Ctrl+Shift+C` kullan.
 
 > **Not:** `npm start` çalışan terminali kapatma. Diğer komutlar (`npm run release`, `npm run gunsonu`) için **ikinci bir terminal** aç. Release değiştirdiğinde sandbox'ı yeniden başlatmana gerek yok.
@@ -48,7 +50,7 @@ Tarayıcıda <http://localhost:4000/health> aç. `"status": "UP"` görüyorsan s
 ## 3. Postman'i bağla
 
 1. Postman → **Import** → `postman/PayLab.postman_collection.json` ve `postman/PayLab-Local.postman_environment.json` dosyalarını seç.
-2. Sağ üstteki ortam seçicisinden **PayLab Local**'i seç.
+2. Sağ üstteki ortam seçicisinden **PayLab Local**'i seç. Farklı bir port kullanıyorsan **Environments → PayLab Local** içindeki `baseUrl` değerini güncelle.
 3. `00 - Sağlık / Health` isteğini gönder → `200 OK`.
 4. `01 - Satış / Satış (tek çekim)` isteğini gönder → `201 Created`, `"status": "CAPTURED"`.
 5. `01 - Satış / Ödeme sorgula` isteğini gönder. Koleksiyon, son oluşturulan ödemenin `id`'sini otomatik olarak `{{paymentId}}` değişkenine kaydeder.
